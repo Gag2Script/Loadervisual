@@ -1,0 +1,136 @@
+local Player = game.Players.LocalPlayer
+local Lighting = game:GetService("Lighting")
+
+-- █ STRONG BLUR (80-90 max)
+local Blur = Instance.new("BlurEffect")
+Blur.Size = 0
+Blur.Parent = Lighting
+
+for i = 0, 90, 3 do
+	Blur.Size = i
+	task.wait(0.01)
+end
+
+-- █ SCREEN GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "LoadingScreen"
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.DisplayOrder = 999
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = Player:WaitForChild("PlayerGui")
+
+-- █ BACKGROUND
+local Background = Instance.new("ImageLabel")
+Background.Size = UDim2.new(1,0,1,0)
+Background.BackgroundColor3 = Color3.fromRGB(5, 5, 25)
+Background.BackgroundTransparency = 0
+Background.Image = "rbxassetid://PASTE_IMAGE_ID_HERE"
+Background.ScaleType = Enum.ScaleType.Crop
+Background.Parent = ScreenGui
+
+-- overlay
+local Overlay = Instance.new("Frame")
+Overlay.Size = UDim2.new(1,0,1,0)
+Overlay.BackgroundColor3 = Color3.fromRGB(0,0,0)
+Overlay.BackgroundTransparency = 0.4
+Overlay.BorderSizePixel = 0
+Overlay.Parent = Background
+
+-- █ TITLE (BLUE)
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1,0,0.18,0)
+Title.Position = UDim2.new(0,0,0.20,0)
+Title.BackgroundTransparency = 1
+Title.Text = "GROW A GARDEN 2"
+Title.TextScaled = true
+Title.Font = Enum.Font.GothamBlack
+Title.TextColor3 = Color3.fromRGB(0,170,255)
+Title.Parent = Overlay
+
+-- █ BAR BG
+local BarBG = Instance.new("Frame")
+BarBG.Size = UDim2.new(0.6,0,0.05,0)
+BarBG.Position = UDim2.new(0.2,0,0.55,0)
+BarBG.BackgroundColor3 = Color3.fromRGB(40,40,40)
+BarBG.BorderSizePixel = 0
+BarBG.Parent = Overlay
+
+Instance.new("UICorner", BarBG)
+
+-- █ BAR
+local Bar = Instance.new("Frame")
+Bar.Size = UDim2.new(0,0,1,0)
+Bar.BackgroundColor3 = Color3.fromRGB(0,170,255)
+Bar.BorderSizePixel = 0
+Bar.Parent = BarBG
+
+Instance.new("UICorner", Bar)
+
+-- █ PERCENT
+local Percent = Instance.new("TextLabel")
+Percent.Size = UDim2.new(1,0,0.06,0)
+Percent.Position = UDim2.new(0,0,0.63,0)
+Percent.BackgroundTransparency = 1
+Percent.Text = "0%"
+Percent.TextScaled = true
+Percent.Font = Enum.Font.GothamBold
+Percent.TextColor3 = Color3.fromRGB(255,255,255)
+Percent.Parent = Overlay
+
+-- █ LOADING TEXT
+local LoadingText = Instance.new("TextLabel")
+LoadingText.Size = UDim2.new(1,0,0.06,0)
+LoadingText.Position = UDim2.new(0,0,0.70,0)
+LoadingText.BackgroundTransparency = 1
+LoadingText.TextScaled = true
+LoadingText.Font = Enum.Font.GothamBold
+LoadingText.TextColor3 = Color3.fromRGB(255,255,255)
+LoadingText.Text = "Loading..."
+LoadingText.Parent = Overlay
+
+-- █ BOTTOM TEXT (BYPASS)
+local BottomText = Instance.new("TextLabel")
+BottomText.Size = UDim2.new(1,0,0.10,0)
+BottomText.Position = UDim2.new(0,0,0.82,0)
+BottomText.BackgroundTransparency = 1
+BottomText.TextScaled = true
+BottomText.Font = Enum.Font.GothamBlack
+BottomText.TextColor3 = Color3.fromRGB(255,80,80)
+BottomText.Text = ""
+BottomText.Parent = Overlay
+
+-- █ LOADING LOOP (VERY SLOW)
+for i = 1, 100 do
+	Bar.Size = UDim2.new(i/100,0,1,0)
+	Percent.Text = i .. "%"
+
+	if i % 4 == 0 then
+		LoadingText.Text = "Loading"
+	elseif i % 4 == 1 then
+		LoadingText.Text = "Loading."
+	elseif i % 4 == 2 then
+		LoadingText.Text = "Loading.."
+	else
+		LoadingText.Text = "Loading..."
+	end
+
+	-- SLOW COUNT
+	if i <= 30 then
+		task.wait(0.25)
+	elseif i <= 70 then
+		task.wait(0.35)
+	else
+		task.wait(0.45)
+	end
+end
+
+-- █ 100% STATE (STUCK / STOCK)
+LoadingText.Text = "LOADED"
+Percent.Text = "100%"
+BottomText.Text = "PLEASE WAIT - BYPASS STRONG"
+
+-- 🔥 STAY FOREVER (NO EXIT)
+while true do
+	task.wait(1)
+end
